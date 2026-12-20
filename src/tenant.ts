@@ -16,3 +16,17 @@ export function tenantSuffix(modelId: string): string | null {
   if (slash <= 0) return null
   return ` (${capitalize(modelId.slice(0, slash))})`
 }
+
+/**
+ * Parses the plugin's `providers` option from opencode.json into a list of
+ * gateway provider IDs. The options object is untyped
+ * (`Readonly<Record<string, any>>`), so anything that is not a string is
+ * dropped; entries are trimmed and empties removed.
+ */
+export function parseProviders(value: unknown): string[] {
+  if (!Array.isArray(value)) return []
+  return value
+    .filter((entry): entry is string => typeof entry === 'string')
+    .map((entry) => entry.trim())
+    .filter(Boolean)
+}

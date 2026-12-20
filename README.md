@@ -39,7 +39,14 @@ Add the package to the `plugins` array in your `opencode.json`:
       "discovery": { "format": "openai" }
     }
   },
-  "plugins": ["@smoe/opencode-gateway-tenant-names"]
+  "plugins": [
+    {
+      "package": "@smoe/opencode-gateway-tenant-names",
+      "options": {
+        "providers": ["my-gateway"]
+      }
+    }
+  ]
 }
 ```
 
@@ -47,11 +54,19 @@ Add the package to the `plugins` array in your `opencode.json`:
 
 No providers are enabled out of the box. List the gateway provider IDs —
 the keys of the `provider` map in `opencode.json`, e.g. `my-gateway` in the
-example above — comma-separated in the `OPENCODE_GATEWAY_TENANT_PROVIDERS`
-environment variable:
+example above — in the plugin's `options.providers` array:
 
-```bash
-OPENCODE_GATEWAY_TENANT_PROVIDERS="my-gateway,another-gateway"
+```jsonc
+{
+  "plugins": [
+    {
+      "package": "@smoe/opencode-gateway-tenant-names",
+      "options": {
+        "providers": ["my-gateway", "another-gateway"]
+      }
+    }
+  ]
+}
 ```
 
 Only models whose ID contains a `tenant/` prefix are renamed; the transform is
