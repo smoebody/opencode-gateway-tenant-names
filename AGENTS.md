@@ -89,10 +89,12 @@ and tests on Node 22 — all must pass before pushing.
 - Package is scoped `@smoe/`, published publicly (`publishConfig.access`).
 - `prepack` runs the build; only `dist/` is published (`files`).
 - Bump `version` in package.json before publishing.
-- Publishing is automated via npm trusted publishing (OIDC, no token):
-  pushing a `v*` tag whose version matches the package.json version runs
-  `.github/workflows/release.yml`, which publishes to npm (provenance is
-  generated automatically) and creates a GitHub release with auto-generated
-  notes. The trusted publisher must be configured on npmjs.com (package
-  settings -> Trusted Publisher -> GitHub Actions: `smoebody`, this repo,
-  workflow `release.yml`).
+- Publishing is automated via npm trusted publishing (OIDC) with staged
+  publishing: pushing a `v*` tag whose version matches the package.json
+  version runs `.github/workflows/release.yml`, which stages the package
+  with `npm stage publish` and creates a GitHub release with auto-generated
+  notes. The staged version only goes live after a maintainer approves it
+  with 2FA (npmjs.com "Staged Packages" tab or `npm stage approve
+  <stage-id>`). The trusted publisher on npmjs.com (package settings ->
+  Trusted Publisher -> GitHub Actions: `smoebody`, this repo, workflow
+  `release.yml`) must allow `npm stage publish`.
