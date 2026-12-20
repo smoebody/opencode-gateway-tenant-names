@@ -1,0 +1,61 @@
+{
+  "name": "@smoe/opencode-gateway-tenant-names",
+  "version": "0.1.0",
+  "description": "OpenCode plugin that appends the tenant prefix of multi-tenant gateway model IDs to model display names",
+  "author": "smoebody",
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "llm-gateway",
+    "model-discovery",
+    "multi-tenant"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/smoebody/opencode-gateway-tenant-names.git"
+  },
+  "bugs": {
+    "url": "https://github.com/smoebody/opencode-gateway-tenant-names/issues"
+  },
+  "homepage": "https://github.com/smoebody/opencode-gateway-tenant-names#readme",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./server": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/*.test.ts\"",
+    "build": "tsc -p tsconfig.build.json",
+    "prepack": "npm run build",
+    "clean": "rm -rf dist",
+    "lint": "biome lint .",
+    "lint:fix": "biome lint --write .",
+    "format": "biome format .",
+    "format:fix": "biome format --write ."
+  },
+  "dependencies": {
+    "@opencode/plugin": "^2.6.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.3.13",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "opencode": ">=2.6.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
