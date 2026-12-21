@@ -1,6 +1,6 @@
 {
   "name": "@smoe/opencode-gateway-tenant-names",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "OpenCode plugin that appends the tenant prefix of multi-tenant gateway model IDs to model display names",
   "author": "smoebody",
   "keywords": [
