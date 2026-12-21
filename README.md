@@ -22,6 +22,14 @@ Claude Fable 5.2 (Beta)
 Claude Fable 5.2 (North)
 ```
 
+Models that models.dev does not recognize keep their raw model ID as the
+display name (tenant prefix included). For those the plugin replaces the
+prefix with the same tenant suffix:
+
+```
+claude-fable-5.2 (Acme)
+```
+
 ## Installation
 
 Add the package to the `plugins` array in your `opencode.json`:
